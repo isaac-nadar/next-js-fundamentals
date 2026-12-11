@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "docker start nextjs-fundamentals-postgres && until docker exec nextjs-fundamentals-postgres pg_isready -U postgres; do sleep 1; done",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
