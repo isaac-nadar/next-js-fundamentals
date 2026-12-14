@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getIssues } from '@/lib/dal';
 import Link from 'next/link';
 import Button from '../components/ui/Button';
@@ -6,10 +7,9 @@ import Badge from '../components/ui/Badge';
 import { formatRelativeTime } from '@/lib/utils';
 import { Priority, Status } from '@/lib/types';
 import { ISSUE_STATUS, ISSUE_PRIORITY } from '@/db/schema';
+import { IssuesListSkeleton } from '../components/DashboardSkeleton';
 
-export default async function DashboardPage() {
-  const issues = await getIssues();
-
+export default function DashboardPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
@@ -24,6 +24,18 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      <Suspense fallback={<IssuesListSkeleton />}>
+        <IssuesList />
+      </Suspense>
+    </div>
+  );
+}
+
+async function IssuesList() {
+  const issues = await getIssues();
+
+  return (
+    <>
       {issues.length > 0 ? (
         <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-dark-border-default bg-white dark:bg-dark-high shadow-sm">
           {/* Header row */}
@@ -80,6 +92,6 @@ export default async function DashboardPage() {
           </Link>
         </div>
       )}
-    </div>
+    </>
   );
 }

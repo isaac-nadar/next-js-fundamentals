@@ -10,6 +10,13 @@ export const getCurrentUser = async () => {
   const session = await getSession();
   if (!session) return null;
 
+  if (
+    typeof window === 'undefined' &&
+    process.env.NEXT_PHASE === 'phase-production-build'
+  ) {
+    return null;
+  }
+
   try {
     const result = await db
       .select()
@@ -46,5 +53,21 @@ export async function getIssues() {
   } catch (error) {
     console.error('Error fetching issues:', error);
     throw new Error('Failed to fetch issues');
+  }
+}
+
+export async function getIssue(id: number) {
+  try {
+    const issue = await db.query.issues.findFirst({
+      where: eq(issues.id, id),
+      with: {
+        user: true,
+      },
+    });
+    return issue;
+  } catch (error) {
+    console.error('Error fetching issue:', error);
+    // throw new Error('Failed to fetch issue');
+    return null;
   }
 }
