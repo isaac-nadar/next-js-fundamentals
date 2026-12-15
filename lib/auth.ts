@@ -5,6 +5,7 @@ import { db } from '@/db';
 import { users } from '@/db/schema';
 import * as jose from 'jose';
 import { cache } from 'react';
+import { io } from 'next/cache';
 
 // JWT types
 interface JWTPayload {
@@ -123,6 +124,7 @@ export const getSession = cache(async () => {
     const token = cookieStore.get('auth_token')?.value;
 
     if (!token) return null;
+    await io();
     const payload = await verifyJWT(token);
 
     return payload ? { userId: payload.userId } : null;

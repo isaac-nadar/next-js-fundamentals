@@ -1,13 +1,14 @@
 import { db } from '@/db';
 import { getSession } from './auth';
 import { eq } from 'drizzle-orm';
-import { cache } from 'react';
 import { issues, users } from '@/db/schema';
 import { mockDelay } from './utils';
 import { cacheTag } from 'next/cache';
+import { cache } from 'react';
 
 // Current user
-export const getCurrentUser = async () => {
+export const getCurrentUser = cache(async () => {
+  console.log('getting user');
   const session = await getSession();
   if (!session) return null;
 
@@ -29,7 +30,7 @@ export const getCurrentUser = async () => {
     console.error('Error getting user by ID:', error);
     return null;
   }
-};
+});
 
 // Get user by email
 export const getUserByEmail = async (email: string) => {
