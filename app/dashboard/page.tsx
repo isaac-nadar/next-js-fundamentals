@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { getIssues } from '@/lib/dal';
+import { io } from 'next/cache';
 import Link from 'next/link';
 import Button from '../components/ui/Button';
 import { PlusIcon } from 'lucide-react';
@@ -33,6 +34,7 @@ export default function DashboardPage() {
 
 async function IssuesList() {
   const issues = await getIssues();
+  await io();
 
   return (
     <>
