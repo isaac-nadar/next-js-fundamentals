@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
-import { useActionState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Issue, ISSUE_STATUS, ISSUE_PRIORITY } from '@/db/schema'
-import Button from './ui/Button'
+import { useActionState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Issue, ISSUE_STATUS, ISSUE_PRIORITY } from '@/db/schema';
+import Button from './ui/Button';
 import {
   Form,
   FormGroup,
@@ -12,27 +12,27 @@ import {
   FormTextarea,
   FormSelect,
   FormError,
-} from './ui/Form'
-import { createIssue, updateIssue, ActionResponse } from '@/app/actions/issues'
+} from './ui/Form';
+import { createIssue, ActionResponse, updateIssue } from '@/app/actions/issues';
 
 interface IssueFormProps {
-  issue?: Issue
-  userId: string
-  isEditing?: boolean
+  issue?: Issue;
+  userId: string;
+  isEditing?: boolean;
 }
 
 const initialState: ActionResponse = {
   success: false,
   message: '',
   errors: undefined,
-}
+};
 
 export default function IssueForm({
   issue,
   userId,
   isEditing = false,
 }: IssueFormProps) {
-  const router = useRouter()
+  const router = useRouter();
 
   // Use useActionState hook for the form submission action
   const [state, formAction, isPending] = useActionState<
@@ -50,43 +50,43 @@ export default function IssueForm({
         | 'done',
       priority: formData.get('priority') as 'low' | 'medium' | 'high',
       userId,
-    }
+    };
 
     try {
       // Call the appropriate action based on whether we're editing or creating
       const result = isEditing
         ? await updateIssue(Number(issue!.id), data)
-        : await createIssue(data)
+        : await createIssue(data);
 
       // Handle successful submission
       if (result.success) {
-        router.refresh()
+        router.refresh();
         if (!isEditing) {
-          router.push('/dashboard')
+          router.push('/dashboard');
         }
       }
 
-      return result
+      return result;
     } catch (err) {
       return {
         success: false,
         message: (err as Error).message || 'An error occurred',
         errors: undefined,
-      }
+      };
     }
-  }, initialState)
+  }, initialState);
 
   const statusOptions = Object.values(ISSUE_STATUS).map(({ label, value }) => ({
     label,
     value,
-  }))
+  }));
 
   const priorityOptions = Object.values(ISSUE_PRIORITY).map(
     ({ label, value }) => ({
       label,
       value,
-    })
-  )
+    }),
+  );
 
   return (
     <Form action={formAction}>
@@ -194,5 +194,5 @@ export default function IssueForm({
         </Button>
       </div>
     </Form>
-  )
+  );
 }

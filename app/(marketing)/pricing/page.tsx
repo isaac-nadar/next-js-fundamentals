@@ -1,6 +1,6 @@
-import React from 'react'
-import Link from 'next/link'
-import { CheckCircle2, XCircle } from 'lucide-react'
+import React from 'react';
+import Link from 'next/link';
+import { CheckCircle2, XCircle } from 'lucide-react';
 
 export default function PricingPage() {
   return (
@@ -88,24 +88,24 @@ export default function PricingPage() {
         </a>
       </div>
     </div>
-  )
+  );
 }
 
 interface PricingFeature {
-  name: string
-  included: boolean
+  name: string;
+  included: boolean;
 }
 
 interface PricingCardProps {
-  title: string
-  price: string
-  period?: string
-  description: string
-  features: PricingFeature[]
-  buttonText: string
-  buttonLink: string
-  highlighted?: boolean
-  badge?: string
+  title: string;
+  price: string;
+  period?: string;
+  description: string;
+  features: PricingFeature[];
+  buttonText: string;
+  buttonLink: string;
+  highlighted?: boolean;
+  badge?: string;
 }
 
 function PricingCard({
@@ -171,5 +171,5 @@ function PricingCard({
         {buttonText}
       </Link>
     </div>
-  )
+  );
 }

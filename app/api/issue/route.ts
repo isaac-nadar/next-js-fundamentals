@@ -1,30 +1,30 @@
-import { NextResponse } from 'next/server'
-import { db } from '@/db'
-import { issues } from '@/db/schema'
+import { NextResponse } from 'next/server';
+import { db } from '@/db';
+import { issues } from '@/db/schema';
 
 export async function GET() {
   try {
-    const allIssues = await db.query.issues.findMany()
-    return NextResponse.json(allIssues)
+    const allIssues = await db.query.issues.findMany();
+    return NextResponse.json(allIssues);
   } catch (error) {
-    console.error('Error fetching issues:', error)
+    console.error('Error fetching issues:', error);
     return NextResponse.json(
       { error: 'Failed to fetch issues' },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }
 
 export async function POST(request: Request) {
   try {
-    const data = await request.json()
+    const data = await request.json();
 
     // Validate required fields
     if (!data.title || !data.userId) {
       return NextResponse.json(
         { error: 'Title and userId are required' },
-        { status: 400 }
-      )
+        { status: 400 },
+      );
     }
 
     // Create the issue
@@ -37,17 +37,17 @@ export async function POST(request: Request) {
         priority: data.priority || 'medium',
         userId: data.userId,
       })
-      .returning()
+      .returning();
 
     return NextResponse.json(
       { message: 'Issue created successfully', issue: newIssue[0] },
-      { status: 201 }
-    )
+      { status: 201 },
+    );
   } catch (error) {
-    console.error('Error creating issue:', error)
+    console.error('Error creating issue:', error);
     return NextResponse.json(
       { error: 'Failed to create issue' },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }

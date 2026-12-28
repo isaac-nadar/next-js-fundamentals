@@ -1,19 +1,19 @@
-import { getIssue } from '@/lib/dal'
-import IssueForm from '@/app/components/IssueForm'
-import { ArrowLeftIcon } from 'lucide-react'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { getIssue } from '@/lib/dal';
+import IssueForm from '@/app/components/IssueForm';
+import { ArrowLeftIcon } from 'lucide-react';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 export default async function EditIssuePage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params
+  const { id } = await params;
 
-  const issue = await getIssue(parseInt(id))
+  const issue = await getIssue(parseInt(id));
 
   if (!issue) {
-    notFound()
+    notFound();
   }
 
   return (
@@ -32,5 +32,5 @@ export default async function EditIssuePage({
         <IssueForm userId={issue.userId} issue={issue} isEditing />
       </div>
     </div>
-  )
+  );
 }

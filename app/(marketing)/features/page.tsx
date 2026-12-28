@@ -1,6 +1,6 @@
-import React from 'react'
-import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import React from 'react';
+import Link from 'next/link';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function FeaturesPage() {
   return (
@@ -40,32 +40,32 @@ export default function FeaturesPage() {
         />
       </div>
     </div>
-  )
+  );
 }
 
 function FeatureCard({
   title,
   description,
 }: {
-  title: string
-  description: string
+  title: string;
+  description: string;
 }) {
   return (
     <div className="bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-700">
       <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
       <p className="text-gray-400">{description}</p>
     </div>
-  )
+  );
 }
 
 interface PlanCardProps {
-  title: string
-  price: string
-  description: string
-  features: string[]
-  buttonText: string
-  buttonLink: string
-  highlighted?: boolean
+  title: string;
+  price: string;
+  description: string;
+  features: string[];
+  buttonText: string;
+  buttonLink: string;
+  highlighted?: boolean;
 }
 
 function PlanCard({
@@ -110,5 +110,5 @@ function PlanCard({
         {buttonText}
       </Link>
     </div>
-  )
+  );
 }

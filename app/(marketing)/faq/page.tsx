@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 export default function FAQPage() {
   return (
@@ -38,12 +38,12 @@ export default function FAQPage() {
         />
       </div>
     </div>
-  )
+  );
 }
 
 interface FAQItemProps {
-  question: string
-  answer: string
+  question: string;
+  answer: string;
 }
 
 function FAQItem({ question, answer }: FAQItemProps) {
@@ -52,5 +52,5 @@ function FAQItem({ question, answer }: FAQItemProps) {
       <h4 className="text-lg font-semibold mb-2 text-white">{question}</h4>
       <p className="text-gray-400 dark:text-gray-300">{answer}</p>
     </div>
-  )
+  );
 }

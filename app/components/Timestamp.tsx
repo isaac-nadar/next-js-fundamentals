@@ -1,16 +1,17 @@
 'use client'
 
-import { useState, useLayoutEffect } from 'react'
+import { useSyncExternalStore } from 'react'
+
+// The year never changes during a session, so there is nothing to subscribe to
+const subscribe = () => () => {}
 
 export function Timestamp() {
-  const [time, setTime] = useState<number | null>(null)
-  useLayoutEffect(() => {
-    // You can determine when and how often to update
-    // the time here. In this example we update it only once
-    setTime(new Date().getFullYear())
-  }, [])
-  if (time) {
-    return time
-  }
-  return null
+  // Server render returns null; the client fills in the year after hydration
+  // (avoids hydration mismatches and setState-in-effect cascading renders)
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => null
+  )
+  return year
 }

@@ -1,7 +1,7 @@
-import { ArrowLeftIcon } from 'lucide-react'
-import Link from 'next/link'
-import { Suspense } from 'react'
-import NewIssue from '@/app/components/NewIssue'
+import { ArrowLeftIcon } from 'lucide-react';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import NewIssue from '@/app/components/NewIssue';
 
 export default async function NewIssuePage() {
   return (
@@ -22,5 +22,5 @@ export default async function NewIssuePage() {
         </Suspense>
       </div>
     </div>
-  )
+  );
 }
