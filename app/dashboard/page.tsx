@@ -33,8 +33,9 @@ export default function DashboardPage() {
 }
 
 async function IssuesList() {
-  const issues = await getIssues();
+  // Suspend during prerender so the build doesn't need a database connection
   await io();
+  const issues = await getIssues();
 
   return (
     <>
